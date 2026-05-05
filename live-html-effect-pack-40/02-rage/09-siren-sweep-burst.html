@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rage - Siren Sweep Burst</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.0s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:sirenLife var(--life) infinite}
+      .siren{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:25vmin;filter:drop-shadow(0 1vmin 0 #6d071a) drop-shadow(0 0 4vmin #ff3b30);animation:sirenWobble var(--life) infinite}
+      .beam{position:absolute;top:18%;width:36vmin;height:18vmin;background:linear-gradient(90deg,#ff3b3000,#ff3b3099,#fff5);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%);mix-blend-mode:screen;animation:beamSweep var(--life) infinite}.left{left:2%;transform-origin:100% 50%}.right{right:2%;transform:scaleX(-1);transform-origin:0 50%}
+      .base{position:absolute;left:50%;top:59%;width:36vmin;height:6vmin;background:#6d071a;border:.6vmin solid #fff0df;border-radius:999px;transform:translateX(-50%);box-shadow:0 0 2vmin #ff3b30}
+      .warn{position:absolute;font-size:5vmin;color:#fff0df;font-weight:1000;-webkit-text-stroke:.2vmin #6d071a;animation:warnFlash var(--life) infinite}.w1{left:14%;bottom:23%}.w2{right:18%;bottom:27%;animation-delay:.2s}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font-size:7vmin;font-weight:1000;color:#fff0df;-webkit-text-stroke:.25vmin #6d071a;text-shadow:0 0 1.4vmin #ff3b30}
+      @keyframes sirenLife{0%,100%{opacity:0;transform:scale(.45)}9%,74%{opacity:1}16%{transform:scale(1.1)}}
+      @keyframes sirenWobble{0%,100%{transform:translate(-50%,-50%) scale(.7)}18%,32%,46%{transform:translate(-50%,-50%) rotate(7deg) scale(1.04)}25%,39%,68%{transform:translate(-50%,-50%) rotate(-7deg) scale(1)}}
+      @keyframes beamSweep{0%,16%,100%{opacity:0;transform:rotate(0) scaleX(.3)}30%,70%{opacity:.9;transform:rotate(18deg) scaleX(1)}} 
+      @keyframes warnFlash{0%,20%,100%{opacity:0;transform:scale(.5)}30%,66%{opacity:1;transform:scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Rage Siren Sweep Burst">
+    <div class="fx">
+      <div class="siren">&#x1F6A8;</div><div class="beam left"></div><div class="beam right"></div><div class="base"></div><b class="warn w1">WARN</b><b class="warn w2">!!</b><div class="tag">ALERT</div>
+    </div>
+  </div>
+</body>
+</html>

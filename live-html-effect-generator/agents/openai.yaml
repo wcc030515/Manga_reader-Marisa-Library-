@@ -1,0 +1,4 @@
+interface:
+  display_name: "Live HTML Effect Generator"
+  short_description: "OBS-ready transparent HTML effects"
+  default_prompt: "Use $live-html-effect-generator to generate a transparent, OBS-ready single-file HTML visual effect for this livestream moment."

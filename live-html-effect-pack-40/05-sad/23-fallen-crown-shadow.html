@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sad - Fallen Crown Shadow</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:crownLife var(--life) infinite}
+      .crown{position:absolute;left:50%;top:33%;transform:translate(-50%,-50%);font-size:22vmin;filter:drop-shadow(0 .7vmin 0 #24304f) drop-shadow(0 0 2vmin #ffd66b);animation:crownDrop var(--life) infinite}
+      .shadow{position:absolute;left:50%;bottom:25%;width:38vmin;height:7vmin;background:#24304f66;border-radius:50%;transform:translateX(-50%);filter:blur(.6vmin);animation:shadowGrow var(--life) infinite}
+      .down{position:absolute;font-size:4.8vmin;font-weight:1000;color:#dce8ff;-webkit-text-stroke:.16vmin #24304f;text-shadow:0 0 1vmin #8db7ff;animation:downFloat var(--life) infinite}.d1{left:18%;top:26%}.d2{right:17%;top:33%;animation-delay:.3s}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:7vmin;font-weight:1000;color:#dce8ff;-webkit-text-stroke:.22vmin #24304f}
+      @keyframes crownLife{0%,100%{opacity:0;transform:scale(.7)}16%,84%{opacity:1}30%,76%{transform:scale(1)}}
+      @keyframes crownDrop{0%,18%{opacity:0;transform:translate(-50%,-78%) rotate(-20deg) scale(.7)}36%{opacity:1;transform:translate(-50%,10%) rotate(18deg) scale(1)}52%,78%{transform:translate(-50%,2%) rotate(-9deg) scale(.98)}100%{opacity:0;transform:translate(-50%,28%) rotate(25deg) scale(.8)}}
+      @keyframes shadowGrow{0%,22%,100%{opacity:0;transform:translateX(-50%) scaleX(.25)}36%,82%{opacity:.75;transform:translateX(-50%) scaleX(1)}}
+      @keyframes downFloat{0%,20%,100%{opacity:0;transform:translateY(-5vmin) scale(.5)}36%,78%{opacity:.9;transform:translateY(7vmin) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Sad Fallen Crown Shadow">
+    <div class="fx">
+      <div class="crown">&#x1F451;</div><div class="shadow"></div><span class="down d1">DOWN</span><span class="down d2">DROP</span><div class="tag">GONE</div>
+    </div>
+  </div>
+</body>
+</html>

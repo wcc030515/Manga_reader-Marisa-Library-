@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awkward - Sweat Bubble Pause</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:awkLife var(--life) infinite}
+      .bubble{position:absolute;left:50%;top:43%;width:44vmin;height:35vmin;transform:translate(-50%,-50%);display:grid;place-items:center;border:.8vmin solid #fff;border-radius:48% 52% 45% 55%;background:#b7c0d866;box-shadow:0 0 2vmin #61d6ff;animation:bubbleTwitch var(--life) infinite}.bubble span{font-size:18vmin}
+      .dot{position:absolute;bottom:22%;font-size:10vmin;color:#fff;-webkit-text-stroke:.2vmin #2a324a;animation:dotWait var(--life) infinite}.d1{left:38%;animation-delay:.1s}.d2{left:48%;animation-delay:.35s}.d3{left:58%;animation-delay:.6s}
+      .tag{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);font-size:5.8vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.2vmin #2a324a;text-shadow:0 .3vmin 0 #61d6ff}
+      @keyframes awkLife{0%,100%{opacity:0;transform:scale(.7)}14%,80%{opacity:1}28%,72%{transform:scale(1)}}
+      @keyframes bubbleTwitch{0%,100%{transform:translate(-50%,-50%) scale(.7)}28%,72%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(calc(-50% - .4vmin),-50%)}49%{transform:translate(calc(-50% + .4vmin),-50%)}}
+      @keyframes dotWait{0%,25%,100%{opacity:0;transform:translateY(2vmin)}40%,78%{opacity:1;transform:translateY(0)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Awkward Sweat Bubble Pause">
+    <div class="fx">
+      <div class="bubble"><span>&#x1F605;</span></div><b class="dot d1">.</b><b class="dot d2">.</b><b class="dot d3">.</b><div class="tag">SILENCE</div>
+    </div>
+  </div>
+</body>
+</html>

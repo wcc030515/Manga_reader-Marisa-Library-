@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awkward - Frozen Smile Gloom</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:gloomLife var(--life) infinite}
+      .face{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .8vmin 0 #2a324a) drop-shadow(0 0 2vmin #fff);animation:smileFreeze var(--life) infinite}
+      .line{position:absolute;top:8%;width:2.5vmin;height:48vmin;background:linear-gradient(#b7c0d800,#b7c0d8,#b7c0d800);border-radius:999px;animation:gloomDrop var(--life) infinite}.l1{left:22%}.l2{left:34%;animation-delay:.1s}.l3{left:50%;animation-delay:.22s}.l4{right:34%;animation-delay:.34s}.l5{right:22%;animation-delay:.46s}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:6.7vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.22vmin #2a324a}
+      @keyframes gloomLife{0%,100%{opacity:0;transform:scale(.65)}14%,80%{opacity:1}28%,72%{transform:scale(1)}}
+      @keyframes smileFreeze{0%,100%{transform:translate(-50%,-50%) scale(.7)}28%,72%{transform:translate(-50%,-50%) scale(1)}44%{transform:translate(calc(-50% - .25vmin),-50%) rotate(-2deg)}48%{transform:translate(calc(-50% + .25vmin),-50%) rotate(2deg)}}
+      @keyframes gloomDrop{0%,20%,100%{opacity:0;transform:translateY(-10vmin)}36%,78%{opacity:.72;transform:translateY(16vmin)}}
+      
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Awkward Frozen Smile Gloom">
+    <div class="fx">
+      <div class="face">&#x1F642;</div><i class="line l1"></i><i class="line l2"></i><i class="line l3"></i><i class="line l4"></i><i class="line l5"></i><div class="tag">UH...</div>
+    </div>
+  </div>
+</body>
+</html>

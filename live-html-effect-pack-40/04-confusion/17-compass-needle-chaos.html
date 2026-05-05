@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confusion - Compass Needle Chaos</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:compassLife var(--life) infinite}
+      .dial{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:25vmin;filter:drop-shadow(0 .8vmin 0 #152342) drop-shadow(0 0 3vmin #8ee8ff);animation:dialTilt var(--life) infinite}
+      .needle{position:absolute;left:50%;top:45%;width:4vmin;height:32vmin;transform-origin:50% 50%;transform:translate(-50%,-50%);background:linear-gradient(#ff5d8f 0 50%,#d7ff5a 50%);clip-path:polygon(50% 0,100% 50%,58% 50%,58% 100%,42% 100%,42% 50%,0 50%);filter:drop-shadow(0 0 1vmin #fff);animation:needleSpin var(--life) infinite}
+      .dir{position:absolute;font-size:5vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.16vmin #152342;text-shadow:0 0 1vmin #7558ff;animation:dirJump var(--life) infinite}.n{left:48%;top:12%}.e{right:15%;top:43%;animation-delay:.15s}.s{left:49%;bottom:18%;animation-delay:.3s}.w{left:15%;top:43%;animation-delay:.45s}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:6.2vmin;font-weight:1000;color:#d7ff5a;-webkit-text-stroke:.22vmin #152342}
+      @keyframes compassLife{0%,100%{opacity:0;transform:scale(.55) rotate(-14deg)}12%,78%{opacity:1}22%{transform:scale(1.08) rotate(9deg)}48%,70%{transform:scale(1) rotate(-4deg)}}
+      @keyframes dialTilt{0%,100%{transform:translate(-50%,-50%) scale(.7)}24%,72%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.03)}}
+      @keyframes needleSpin{0%,18%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.4)}32%,72%{opacity:1;transform:translate(-50%,-50%) rotate(740deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(910deg) scale(.8)}}
+      @keyframes dirJump{0%,20%,100%{opacity:0;transform:scale(.4)}32%,72%{opacity:1;transform:scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Confusion Compass Needle Chaos">
+    <div class="fx">
+      <div class="dial">&#x1F9ED;</div><div class="needle"></div><span class="dir n">N</span><span class="dir e">E</span><span class="dir s">S</span><span class="dir w">W</span><div class="tag">WHERE?</div>
+    </div>
+  </div>
+</body>
+</html>

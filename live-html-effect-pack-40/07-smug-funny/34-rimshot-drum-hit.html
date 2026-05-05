@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smug Funny - Rimshot Drum Hit</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:drumLife var(--life) infinite}
+      .drum{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:25vmin;filter:drop-shadow(0 .9vmin 0 #40226c) drop-shadow(0 0 3vmin #ffe45e);animation:drumHit var(--life) infinite}
+      .ring{position:absolute;left:50%;top:44%;width:34vmin;height:34vmin;border:.8vmin solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 2vmin #33ddff;animation:ringBeat var(--life) infinite}.r2{animation-delay:.22s}
+      .hit{position:absolute;left:50%;top:18%;transform:translateX(-50%) rotate(-6deg);font-size:5.6vmin;color:#fff;font-weight:1000;-webkit-text-stroke:.2vmin #40226c;text-shadow:0 .35vmin 0 #ff5ca8;animation:hitPop var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font-size:5.3vmin;font-weight:1000;color:#ffe45e;-webkit-text-stroke:.2vmin #40226c}
+      @keyframes drumLife{0%,100%{opacity:0;transform:scale(.55)}12%,78%{opacity:1}22%,70%{transform:scale(1)}}
+      @keyframes drumHit{0%,100%{transform:translate(-50%,-50%) scale(.7)}24%{transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}36%,70%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}}
+      @keyframes ringBeat{0%,26%,100%{opacity:0;transform:translate(-50%,-50%) scale(.25)}38%{opacity:1}76%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
+      @keyframes hitPop{0%,20%,100%{opacity:0;transform:translateX(-50%) scale(.4) rotate(-6deg)}34%,70%{opacity:1;transform:translateX(-50%) scale(1) rotate(-6deg)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Smug Funny Rimshot Drum Hit">
+    <div class="fx">
+      <div class="drum">&#x1F941;</div><i class="ring r1"></i><i class="ring r2"></i><b class="hit">BA-DUM</b><div class="tag">PUNCHLINE</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soft Heart Pulse</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:Arial Black,system-ui,sans-serif}
+.stage{position:relative;width:min(72vmin,520px);aspect-ratio:1;display:grid;place-items:center;transform-origin:center;animation:come .75s ease both}
+.glow{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,205,225,.55),rgba(255,205,225,0) 68%);animation:glow 2.2s ease-in-out infinite}
+.heart{position:relative;font-size:clamp(96px,28vmin,230px);filter:drop-shadow(.6vmin .9vmin 0 rgba(120,55,90,.22));animation:beat 1.6s ease-in-out infinite}
+.text{position:absolute;bottom:19%;color:#fff4fb;font-size:clamp(24px,7vmin,58px);-webkit-text-stroke:.25vmin #b55283;text-shadow:.35vmin .45vmin 0 rgba(170,72,116,.34);animation:soft 2s ease-in-out infinite}
+@keyframes come{from{opacity:0;transform:translateY(calc(-65px + 5vmin)) scale(1.05)}to{opacity:1;transform:translateY(-65px) scale(1.5)}}
+@keyframes glow{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.2);opacity:.9}}
+@keyframes beat{0%,100%{transform:scale(1)}35%{transform:scale(1.1)}50%{transform:scale(.98)}}
+@keyframes soft{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:1;transform:translateY(-1vmin)}}
+</style>
+</head>
+<body><div class="stage"><div class="glow"></div><div class="heart">💗</div><div class="text">WARM UP</div></div></body>
+</html>

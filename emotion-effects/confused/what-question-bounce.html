@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What Question Bounce</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:Impact,Arial Black,system-ui,sans-serif}
+.stage{position:relative;width:min(82vmin,620px);aspect-ratio:1;display:grid;place-items:center;animation:pop .58s cubic-bezier(.2,1.28,.32,1) both}
+.word{position:relative;color:#f8fbff;font-size:clamp(60px,18vmin,150px);-webkit-text-stroke:.48vmin #243451;text-shadow:.55vmin .72vmin 0 #7fd9ff,1vmin 1.12vmin 0 rgba(0,0,0,.18);transform:rotate(-4deg);animation:tilt 1.2s ease-in-out infinite}
+.q{position:absolute;color:#ffe66f;font-size:clamp(32px,9vmin,78px);-webkit-text-stroke:.28vmin #243451;text-shadow:.35vmin .45vmin 0 rgba(45,60,96,.28);animation:q 1.35s ease-in-out infinite}.q1{left:15%;top:20%;rotate:-18deg}.q2{right:13%;bottom:18%;rotate:17deg;animation-delay:.25s}
+@keyframes pop{from{opacity:0;transform:scale(.25) rotate(9deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-1vmin)}}
+@keyframes q{0%,100%{opacity:.42;transform:translateY(0) scale(.9)}50%{opacity:1;transform:translateY(-2vmin) scale(1.18)}}
+</style>
+</head>
+<body><div class="stage"><div class="q q1">?</div><div class="word">WHAT?</div><div class="q q2">?</div></div></body>
+</html>

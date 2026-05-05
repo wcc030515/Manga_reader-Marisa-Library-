@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sweat Gloom Lines</title>
+<style>
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center}
+.stage{position:relative;width:min(70vmin,500px);aspect-ratio:1;animation:show .65s ease both}
+.line{position:absolute;top:16%;width:2.2vmin;height:48%;border-radius:999px;background:linear-gradient(rgba(20,22,30,.85),rgba(20,22,30,.08));animation:gloom .9s ease-in-out infinite alternate}.l1{left:28%}.l2{left:39%;animation-delay:.08s;height:54%}.l3{left:51%;animation-delay:.16s}.l4{left:62%;animation-delay:.24s;height:50%}.l5{left:73%;animation-delay:.32s;height:44%}
+.drop{position:absolute;right:20%;top:27%;width:15vmin;height:19vmin;filter:drop-shadow(.55vmin .85vmin 0 rgba(22,59,102,.32));transform:rotate(12deg);animation:sweat 1.4s ease-in-out infinite}
+.drop svg{width:100%;height:100%;overflow:visible}
+.drop-shape{fill:url(#sweatGrad);stroke:#d8f8ff;stroke-width:8;stroke-linejoin:round}
+.drop-hi{fill:rgba(255,255,255,.56)}
+.shadow{position:absolute;left:32%;bottom:23%;width:38%;height:4vmin;border-radius:50%;background:rgba(20,22,30,.18);filter:blur(.4vmin);animation:shadow 1.4s ease-in-out infinite}
+@keyframes show{from{opacity:0;transform:translateY(calc(-150px - 5vmin))}to{opacity:1;transform:translateY(-150px)}}
+@keyframes gloom{from{transform:translateY(-1vmin) scaleY(.9);opacity:.45}to{transform:translateY(1vmin) scaleY(1.08);opacity:.9}}
+@keyframes sweat{0%,100%{transform:translateY(0) rotate(14deg) scale(1)}50%{transform:translateY(4vmin) rotate(8deg) scale(.96)}}
+@keyframes shadow{0%,100%{opacity:.14;scale:.85}50%{opacity:.28;scale:1.05}}
+</style>
+</head>
+<body><div class="stage"><div class="line l1"></div><div class="line l2"></div><div class="line l3"></div><div class="line l4"></div><div class="line l5"></div><div class="drop" aria-label="sweat drop"><svg viewBox="0 0 120 150"><defs><linearGradient id="sweatGrad" x1="28" y1="18" x2="92" y2="132" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d8fbff"/><stop offset=".48" stop-color="#66caff"/><stop offset="1" stop-color="#2386f2"/></linearGradient></defs><path class="drop-shape" d="M62 8C46 35 25 58 21 85c-6 39 23 59 44 59 29 0 51-22 47-53C109 66 83 40 62 8z"/><path class="drop-hi" d="M47 48c-14 17-19 30-17 43 2 12 10 20 18 22-5-18 2-37 19-59 3-4-13-14-20-6z"/></svg></div><div class="shadow"></div></div></body>
+</html>

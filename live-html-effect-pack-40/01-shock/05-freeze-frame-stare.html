@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shock - Freeze Frame Stare</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.2s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:freezeLife var(--life) infinite}
+      .face{position:absolute;inset:0;display:grid;place-items:center;font-size:21vmin;filter:drop-shadow(0 .8vmin 0 #15364d);animation:freezeFace var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);font-size:6.4vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.22vmin #15364d;text-shadow:0 0 1.2vmin #21d4ff;animation:tagAfterFreeze var(--life) infinite}
+      .snow{position:absolute;font-size:4.6vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.15vmin #15364d;animation:snowDrift var(--life) infinite}.n1{left:13%;top:24%}.n2{right:13%;bottom:23%;animation-delay:.25s}
+      @keyframes freezeLife{0%,100%{opacity:0;transform:scale(.55)}12%,78%{opacity:1}18%{transform:scale(1.04)}30%,70%{transform:scale(1)}}
+      @keyframes freezeFace{0%,6%,100%{opacity:0;transform:scale(.7)}14%,70%{opacity:1;transform:scale(1)}32%,40%{transform:translate(.4vmin,-.2vmin) scale(1)}36%,44%{transform:translate(-.4vmin,.2vmin) scale(1)}}
+      @keyframes tagAfterFreeze{0%,20%,100%{opacity:0;transform:translateX(-50%) scale(.55)}30%,72%{opacity:1;transform:translateX(-50%) scale(1)}}
+      @keyframes snowDrift{0%,14%,100%{opacity:0;transform:translateY(-4vmin)}30%,72%{opacity:1;transform:translateY(2vmin)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Shock Freeze Frame Stare">
+    <div class="fx">
+      
+      <div class="face">&#x1F633;</div><div class="tag">STUCK</div><span class="snow n1">ICE</span><span class="snow n2">SNAP</span>
+    </div>
+  </div>
+</body>
+</html>

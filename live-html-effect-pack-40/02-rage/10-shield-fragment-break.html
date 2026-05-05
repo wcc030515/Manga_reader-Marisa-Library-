@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rage - Shield Fragment Break</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.0s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:breakLife var(--life) infinite}
+      .shield{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:25vmin;filter:drop-shadow(0 1vmin 0 #6d071a) drop-shadow(0 0 3vmin #ff9f0a);animation:shieldHit var(--life) infinite}
+      .slash{position:absolute;left:50%;top:42%;width:7vmin;height:44vmin;transform:translate(-50%,-50%) rotate(36deg);background:#fff0df;box-shadow:0 0 2vmin #ff3b30;clip-path:polygon(35% 0,100% 0,65% 100%,0 100%);animation:slashIn var(--life) infinite}
+      .frag{position:absolute;width:13vmin;height:12vmin;background:linear-gradient(135deg,#fff0df,#ff3b30);clip-path:polygon(0 0,100% 20%,70% 100%,20% 75%);filter:drop-shadow(0 0 1vmin #ff3b30);animation:fragFly var(--life) infinite}.f1{left:24%;top:22%;--x:-11vmin;--y:-9vmin;--r:-35deg}.f2{right:24%;top:25%;--x:12vmin;--y:-8vmin;--r:38deg}.f3{left:28%;bottom:26%;--x:-9vmin;--y:10vmin;--r:22deg}.f4{right:28%;bottom:23%;--x:10vmin;--y:9vmin;--r:-26deg}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font-size:6.2vmin;font-weight:1000;color:#fff0df;-webkit-text-stroke:.22vmin #6d071a;text-shadow:0 .45vmin 0 #ff3b30}
+      @keyframes breakLife{0%,100%{opacity:0;transform:scale(.5)}10%,72%{opacity:1}18%{transform:scale(1.08)}}
+      @keyframes shieldHit{0%,100%{transform:translate(-50%,-50%) scale(.7) rotate(-6deg)}18%{transform:translate(-50%,-50%) scale(1.1) rotate(4deg)}30%,68%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}}
+      @keyframes slashIn{0%,18%,100%{opacity:0;transform:translate(-50%,-50%) rotate(36deg) scaleY(.1)}28%,64%{opacity:1;transform:translate(-50%,-50%) rotate(36deg) scaleY(1)}}
+      @keyframes fragFly{0%,22%,100%{opacity:0;transform:translate(0,0) rotate(0) scale(.2)}34%,70%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Rage Shield Fragment Break">
+    <div class="fx">
+      <div class="shield">&#x1F6E1;&#xFE0F;</div><i class="frag f1"></i><i class="frag f2"></i><i class="frag f3"></i><i class="frag f4"></i><div class="slash"></div><div class="tag">CRACKED</div>
+    </div>
+  </div>
+</body>
+</html>

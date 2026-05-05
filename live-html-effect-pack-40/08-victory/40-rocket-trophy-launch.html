@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victory - Rocket Trophy Launch</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:launchLife var(--life) infinite}
+      .trail{position:absolute;left:50%;bottom:18%;width:18vmin;height:54vmin;transform:translateX(-50%);background:linear-gradient(#fff0,#35e7ff88,#ffd000,#ff5b35);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(.25vmin);animation:trailLaunch var(--life) infinite}
+      .rocket{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%) rotate(-18deg);font-size:22vmin;filter:drop-shadow(0 .8vmin 0 #30206f) drop-shadow(0 0 4vmin #ffd000);animation:rocketLaunch var(--life) infinite}
+      .trophy{position:absolute;left:64%;top:29%;font-size:10vmin;filter:drop-shadow(0 .4vmin 0 #30206f);animation:trophyOrbit var(--life) infinite}
+      .win{position:absolute;left:18%;top:24%;font-size:7vmin;color:#fff;font-weight:1000;-webkit-text-stroke:.22vmin #30206f;text-shadow:0 0 1.5vmin #ffd000;animation:winPop var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);font-size:9vmin;font-weight:1000;color:#ffd000;-webkit-text-stroke:.28vmin #30206f}
+      @keyframes launchLife{0%,100%{opacity:0;transform:translateY(10vmin) scale(.55)}12%,82%{opacity:1}22%,72%{transform:translateY(0) scale(1)}}
+      @keyframes trailLaunch{0%,20%,100%{opacity:0;transform:translateX(-50%) scaleY(.2)}32%,78%{opacity:.85;transform:translateX(-50%) scaleY(1)}}
+      @keyframes rocketLaunch{0%,100%{transform:translate(-50%,20%) rotate(-18deg) scale(.55)}24%{transform:translate(-50%,-50%) rotate(-18deg) scale(1.05)}76%{transform:translate(-50%,-78%) rotate(-12deg) scale(1)}}
+      @keyframes trophyOrbit{0%,24%,100%{opacity:0;transform:translate(0,0) rotate(0) scale(.4)}38%,78%{opacity:1;transform:translate(4vmin,-8vmin) rotate(24deg) scale(1)}}
+      @keyframes winPop{0%,22%,100%{opacity:0;transform:scale(.4)}36%,72%{opacity:1;transform:scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Victory Rocket Trophy Launch">
+    <div class="fx">
+      <div class="trail"></div><div class="rocket">&#x1F680;</div><div class="trophy">&#x1F3C6;</div><b class="win">WIN</b><div class="tag">GO!</div>
+    </div>
+  </div>
+</body>
+</html>

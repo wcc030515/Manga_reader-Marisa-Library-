@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shock - Glass Shard Gasp</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.2s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:popSpin var(--life) infinite cubic-bezier(.16,1,.2,1)}
+      .face{position:absolute;inset:0;display:grid;place-items:center;font-size:25vmin;filter:drop-shadow(0 1vmin 0 #32134f) drop-shadow(0 0 3vmin #fff)}
+      .tag{position:absolute;left:50%;top:74%;transform:translateX(-50%) rotate(-5deg);font-size:6.2vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.22vmin #32134f;text-shadow:0 .5vmin 0 #ff2d75}
+      .sh{position:absolute;width:12vmin;height:3.2vmin;background:linear-gradient(90deg,#fff,#20d7ff);clip-path:polygon(0 50%,100% 0,82% 100%);filter:drop-shadow(0 0 1vmin #fff);animation:shard var(--life) infinite}
+      .s1{left:18%;top:25%;--tx:-7vmin;--ty:-5vmin;--r:-28deg}.s2{right:18%;top:24%;--tx:7vmin;--ty:-5vmin;--r:34deg}.s3{left:20%;bottom:27%;--tx:-8vmin;--ty:5vmin;--r:18deg}.s4{right:20%;bottom:27%;--tx:8vmin;--ty:5vmin;--r:-18deg}.s5{left:45%;top:14%;--tx:0;--ty:-7vmin;--r:88deg}.s6{left:48%;bottom:15%;--tx:0;--ty:7vmin;--r:-92deg}
+      @keyframes popSpin{0%,100%{opacity:0;transform:scale(.35) rotate(-18deg)}9%,72%{opacity:1}13%{transform:scale(1.12) rotate(5deg)}28%,68%{transform:scale(1) rotate(0)}}
+      @keyframes shard{0%,8%{opacity:0;transform:translate(0,0) rotate(0) scale(.2)}18%,72%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(calc(var(--tx)*1.18),calc(var(--ty)*1.18)) rotate(calc(var(--r)*1.45)) scale(.62)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Shock Glass Shard Gasp">
+    <div class="fx">
+      
+      <div class="face">&#x1F631;</div><div class="tag">WHOA?!</div>
+      <i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i><i class="sh s6"></i>
+    </div>
+  </div>
+</body>
+</html>

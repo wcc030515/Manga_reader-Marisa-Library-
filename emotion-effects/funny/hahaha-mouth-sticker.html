@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HAHAHA Mouth Sticker</title>
+<style>
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:"Arial Black",Impact,sans-serif}
+.stage{position:relative;width:min(78vmin,560px);aspect-ratio:1.25;display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,1.35,.3,1) both}
+.mouth{position:absolute;left:8%;top:35%;width:22%;height:22%;border-radius:50%;background:#17142f;box-shadow:inset 0 -1.5vmin 0 #ff4c84,.5vmin .8vmin 0 rgba(22,20,47,.35);animation:mouth 480ms ease-in-out infinite}
+.mouth::before{content:"";position:absolute;left:18%;top:13%;width:64%;height:20%;border-radius:999px;background:#fff}
+.word{position:relative;color:#fff36b;font-size:clamp(44px,12vmin,110px);line-height:.85;-webkit-text-stroke:.42vmin #16142f;text-shadow:.5vmin .7vmin 0 #ff4c84;transform:rotate(-4deg)}
+.word span{display:inline-block;animation:ha 620ms ease-in-out infinite}.word span:nth-child(2){animation-delay:.08s}.word span:nth-child(3){animation-delay:.16s}.word span:nth-child(4){animation-delay:.24s}.word span:nth-child(5){animation-delay:.32s}.word span:nth-child(6){animation-delay:.4s}
+.emoji{position:absolute;right:10%;top:16%;font-size:clamp(36px,9vmin,78px);animation:emoji 900ms ease-in-out infinite;filter:drop-shadow(.35vmin .55vmin 0 rgba(22,20,47,.28))}
+@keyframes pop{from{opacity:0;transform:scale(.28) rotate(10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes mouth{0%,100%{transform:scaleY(.75)}50%{transform:scaleY(1.1)}}
+@keyframes ha{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2vmin) rotate(4deg)}}
+@keyframes emoji{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+</style>
+</head>
+<body><div class="stage"><div class="mouth"></div><div class="word"><span>H</span><span>A</span><span>H</span><span>A</span><span>H</span><span>A</span></div><div class="emoji">🤣</div></div></body>
+</html>

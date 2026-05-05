@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healing - Potion Bubble Revive</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:potionLife var(--life) infinite}
+      .flask{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .7vmin 0 #45316f55) drop-shadow(0 0 3vmin #70e0a8);animation:flaskTilt var(--life) infinite}
+      .bubble{position:absolute;width:5vmin;height:5vmin;border-radius:50%;background:#70e0a8cc;border:.45vmin solid #fff;box-shadow:0 0 1.5vmin #70e0a8;animation:bubbleUp var(--life) infinite}.b1{left:38%;top:45%;--x:-6vmin;--d:0s}.b2{left:53%;top:39%;--x:4vmin;--d:.18s}.b3{left:58%;top:50%;--x:8vmin;--d:.32s}.b4{left:45%;top:34%;--x:-3vmin;--d:.48s}
+      .plus{position:absolute;font-size:8vmin;color:#fff;font-weight:1000;-webkit-text-stroke:.18vmin #45316f;text-shadow:0 0 1.5vmin #70e0a8;animation:plusRise var(--life) infinite}.p1{left:20%;top:23%}.p2{right:22%;top:28%;animation-delay:.28s}
+      .tag{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);font-size:7vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.2vmin #45316f;text-shadow:0 .3vmin 0 #70e0a8}
+      @keyframes potionLife{0%,100%{opacity:0;transform:scale(.6)}14%,82%{opacity:1}24%,72%{transform:scale(1)}}
+      @keyframes flaskTilt{0%,100%{transform:translate(-50%,-50%) scale(.75) rotate(-12deg)}24%,72%{transform:translate(-50%,-50%) scale(1) rotate(8deg)}52%{transform:translate(-50%,-53%) scale(1.04) rotate(-5deg)}}
+      @keyframes bubbleUp{0%,20%,100%{opacity:0;transform:translate(0,0) scale(.4)}34%{opacity:1}78%{opacity:.75;transform:translate(var(--x),-22vmin) scale(1.1)}}
+      @keyframes plusRise{0%,22%,100%{opacity:0;transform:translateY(7vmin) scale(.5)}36%,72%{opacity:1;transform:translateY(-3vmin) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Healing Potion Bubble Revive">
+    <div class="fx">
+      <div class="flask">&#x1F9EA;</div><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i><i class="bubble b4"></i><b class="plus p1">+</b><b class="plus p2">+</b><div class="tag">HEAL</div>
+    </div>
+  </div>
+</body>
+</html>

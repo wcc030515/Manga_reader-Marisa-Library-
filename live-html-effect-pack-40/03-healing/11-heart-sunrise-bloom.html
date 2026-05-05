@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healing - Heart Sunrise Bloom</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:softLife var(--life) infinite}
+      .sun{position:absolute;left:50%;top:48%;width:44vmin;height:44vmin;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 15%,#ffd66b 40%,#ff8cc6 72%,transparent 73%);box-shadow:0 0 6vmin #ffd66b;animation:sunBreath var(--life) infinite}
+      .heart{position:absolute;inset:0;display:grid;place-items:center;font-size:20vmin;filter:drop-shadow(0 .7vmin 0 #45316f55);animation:heartFloat var(--life) infinite}
+      .ray{position:absolute;left:50%;top:48%;width:3vmin;height:19vmin;background:linear-gradient(#ffd66b,#ffd66b00);border-radius:999px;transform-origin:50% 24vmin;animation:rayGlow var(--life) infinite}.r1{transform:translate(-50%,-100%) rotate(0deg)}.r2{transform:translate(-50%,-100%) rotate(60deg)}.r3{transform:translate(-50%,-100%) rotate(120deg)}.r4{transform:translate(-50%,-100%) rotate(180deg)}.r5{transform:translate(-50%,-100%) rotate(240deg)}.r6{transform:translate(-50%,-100%) rotate(300deg)}
+      .tag{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);font-size:5.8vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.16vmin #45316f;text-shadow:0 0 1.5vmin #ffd66b}
+      @keyframes softLife{0%,100%{opacity:0;transform:translateY(5vmin) scale(.7)}14%,82%{opacity:1}26%,72%{transform:translateY(0) scale(1)}}
+      @keyframes sunBreath{0%,100%{transform:translate(-50%,-50%) scale(.55);opacity:0}20%,76%{transform:translate(-50%,-50%) scale(1);opacity:.95}52%{transform:translate(-50%,-50%) scale(1.12)}}
+      @keyframes heartFloat{0%,100%{transform:translateY(4vmin) scale(.7);opacity:0}22%,76%{transform:translateY(0) scale(1);opacity:1}52%{transform:translateY(-2vmin) scale(1.05)}}
+      @keyframes rayGlow{0%,18%,100%{opacity:0}34%,72%{opacity:.8}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Healing Heart Sunrise Bloom">
+    <div class="fx">
+      <div class="sun"></div><div class="heart">&#x1F496;</div><div class="tag">WARMUP</div><i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i><i class="ray r4"></i><i class="ray r5"></i><i class="ray r6"></i>
+    </div>
+  </div>
+</body>
+</html>

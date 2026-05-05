@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tiny Sun Hug</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:Arial Black,system-ui,sans-serif}
+.stage{position:relative;width:min(74vmin,540px);aspect-ratio:1;display:grid;place-items:center;transform-origin:center;animation:hello .75s ease both}
+.sun{font-size:clamp(104px,29vmin,240px);filter:drop-shadow(.65vmin .85vmin 0 rgba(137,89,28,.22));animation:sun 3.2s ease-in-out infinite}
+.hug{position:absolute;bottom:17%;color:#fff7d3;font-size:clamp(34px,9vmin,78px);-webkit-text-stroke:.32vmin #b57733;text-shadow:.4vmin .5vmin 0 rgba(255,161,113,.58);animation:hug 1.9s ease-in-out infinite}
+.heart{position:absolute;right:22%;top:22%;font-size:clamp(28px,7vmin,62px);animation:heart 1.8s ease-in-out infinite}
+@keyframes hello{from{opacity:0;transform:scale(.98) translateY(5vmin)}to{opacity:1;transform:scale(1.5)}}
+@keyframes sun{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-1.8vmin) rotate(4deg) scale(1.04)}}
+@keyframes hug{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes heart{0%,100%{opacity:.45;transform:translateY(0) scale(.9)}50%{opacity:1;transform:translateY(-2vmin) scale(1.12)}}
+</style>
+</head>
+<body><div class="stage"><div class="sun">☀️</div><div class="heart">💛</div><div class="hug">HUG</div></div></body>
+</html>

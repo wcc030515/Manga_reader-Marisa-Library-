@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Broken Defense Stamp</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:Impact,Arial Black,system-ui,sans-serif}
+.stage{position:relative;width:min(82vmin,620px);aspect-ratio:1.05;display:grid;place-items:center;animation:stamp .52s cubic-bezier(.12,1.45,.25,1) both}
+.word{position:relative;color:#fff0e8;font-size:clamp(50px,15vmin,132px);line-height:.9;-webkit-text-stroke:.5vmin #731017;text-shadow:.7vmin .85vmin 0 #ff3a24,1.2vmin 1.3vmin 0 rgba(0,0,0,.22);transform:rotate(-7deg);animation:angry .55s steps(2,end) infinite}
+.word::after{content:"";position:absolute;left:48%;top:-10%;width:.85vmin;height:120%;background:#fff8d5;box-shadow:.55vmin .4vmin 0 #721017;clip-path:polygon(40% 0,100% 15%,54% 32%,95% 49%,45% 64%,76% 100%,0 72%,38% 53%,0 34%);opacity:.9}
+.flame{position:absolute;top:14%;right:15%;font-size:clamp(36px,10vmin,90px);filter:drop-shadow(.35vmin .5vmin 0 rgba(92,0,0,.35));animation:flame .75s ease-in-out infinite}
+@keyframes stamp{from{opacity:0;transform:translateY(-14vmin) scale(1.7) rotate(10deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes angry{0%,100%{translate:0 0}50%{translate:.75vmin -.4vmin}}
+@keyframes flame{0%,100%{transform:scale(.9) rotate(-6deg)}50%{transform:scale(1.15) rotate(7deg)}}
+</style>
+</head>
+<body><div class="stage"><div class="word">TILTED!</div><div class="flame">🔥</div></div></body>
+</html>

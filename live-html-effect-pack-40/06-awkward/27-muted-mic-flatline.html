@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awkward - Muted Mic Flatline</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:micLife var(--life) infinite}
+      .mic{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .8vmin 0 #2a324a) drop-shadow(0 0 2vmin #61d6ff);animation:micFreeze var(--life) infinite}
+      .wave{position:absolute;left:50%;top:62%;width:58vmin;height:17vmin;transform:translateX(-50%);fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 1vmin #61d6ff);animation:flatDraw var(--life) infinite}.blip{stroke:#61d6ff}
+      .slash{position:absolute;left:50%;top:41%;width:7vmin;height:42vmin;transform:translate(-50%,-50%) rotate(45deg);background:#fff;border-radius:999px;box-shadow:0 0 1.5vmin #61d6ff;animation:slashMute var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);font-size:5.5vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.2vmin #2a324a}
+      @keyframes micLife{0%,100%{opacity:0;transform:scale(.65)}14%,80%{opacity:1}28%,72%{transform:scale(1)}}
+      @keyframes micFreeze{0%,100%{transform:translate(-50%,-50%) scale(.7)}28%,72%{transform:translate(-50%,-50%) scale(1)}46%{transform:translate(calc(-50% + .3vmin),-50%)}50%{transform:translate(calc(-50% - .3vmin),-50%)}}
+      @keyframes flatDraw{0%,20%,100%{opacity:0;stroke-dasharray:0 200}34%,76%{opacity:1;stroke-dasharray:200 0}}
+      @keyframes slashMute{0%,24%,100%{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scaleY(.2)}38%,76%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scaleY(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Awkward Muted Mic Flatline">
+    <div class="fx">
+      <div class="mic">&#x1F3A4;</div><svg class="wave" viewBox="0 0 100 30"><path d="M3 15 H97"/><path class="blip" d="M38 15 l5 -7 l5 14 l5 -7"/></svg><div class="slash"></div><div class="tag">DEAD AIR</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rage - Vein Stamp Slam</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.0s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:rageSlam var(--life) infinite}
+      .stamp{position:absolute;left:50%;top:45%;width:48vmin;height:48vmin;transform:translate(-50%,-50%) rotate(-9deg);display:grid;place-items:center;background:#ff3b30;border:1.2vmin solid #fff;clip-path:polygon(8% 14%,40% 5%,49% 18%,80% 7%,74% 32%,96% 46%,75% 57%,88% 88%,55% 76%,35% 96%,28% 70%,4% 78%,17% 51%,3% 34%);box-shadow:0 0 0 1.1vmin #6d071a,0 0 5vmin #ff3b30;animation:stampPulse var(--life) infinite}
+      .stamp span{font-size:24vmin;filter:drop-shadow(0 .8vmin 0 #6d071a)}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%) skew(-8deg);font-size:7vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.25vmin #6d071a;text-shadow:0 .5vmin 0 #ff9f0a}
+      .heat{position:absolute;width:4vmin;height:24vmin;border-radius:999px;background:linear-gradient(#ff9f0a00,#ff9f0a,#ff3b30);filter:blur(.15vmin);animation:heatRise var(--life) infinite}.h1{left:18%;bottom:18%;--d:0s}.h2{left:78%;bottom:22%;--d:.16s}.h3{left:66%;top:10%;--d:.28s}
+      @keyframes rageSlam{0%,100%{opacity:0;transform:scale(.55) rotate(8deg)}8%,72%{opacity:1}12%,18%,24%,30%{transform:translate(.7vmin,-.3vmin) scale(1.03) rotate(-2deg)}15%,21%,27%,66%{transform:translate(-.7vmin,.3vmin) scale(1.02) rotate(2deg)}}
+      @keyframes stampPulse{0%{transform:translate(-50%,-50%) rotate(-20deg) scale(.25)}12%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.14)}24%,70%{transform:translate(-50%,-50%) rotate(-9deg) scale(1)}100%{transform:translate(-50%,-50%) rotate(-9deg) scale(.7);opacity:0}}
+      @keyframes heatRise{0%,15%,100%{opacity:0;transform:translateY(8vmin) scaleY(.5)}30%,78%{opacity:.8;transform:translateY(-8vmin) scaleY(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Rage Vein Stamp Slam">
+    <div class="fx">
+      <div class="stamp"><span>&#x1F4A2;</span></div><div class="tag">TILTED</div><i class="heat h1"></i><i class="heat h2"></i><i class="heat h3"></i>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shock - Electric Snap Jolt</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.2s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:shockIn var(--life) infinite}
+      .bolt{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:30vmin;color:#fff35a;-webkit-text-stroke:.45vmin #40106f;text-shadow:0 0 5vmin #26e2ff,0 1vmin 0 #ff2d75;animation:boltJolt var(--life) infinite}
+      .zap{position:absolute;width:9vmin;height:20vmin;background:#fff35a;clip-path:polygon(45% 0,100% 0,60% 42%,92% 42%,32% 100%,48% 55%,10% 55%);filter:drop-shadow(0 0 1vmin #26e2ff);animation:zapFlash var(--life) infinite}.z1{left:22%;top:25%;--rot:-28deg}.z2{right:21%;top:25%;--rot:28deg;animation-delay:.14s}.z3{left:47%;bottom:21%;--rot:180deg;animation-delay:.28s}
+      .mark{position:absolute;font-size:5vmin;color:#fff;-webkit-text-stroke:.18vmin #40106f;text-shadow:0 .35vmin 0 #ff2d75;animation:markPop var(--life) infinite}.m1{left:19%;top:20%;--d:0s}.m2{right:20%;top:24%;--d:.15s}.m3{left:55%;bottom:15%;--d:.3s}
+      .tag{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);padding:.2em .55em;border:.45vmin solid #fff;border-radius:1vmin;background:#40106fcc;color:#fff;font-size:6vmin;font-weight:1000;box-shadow:0 0 2vmin #ff2d75}
+      @keyframes shockIn{0%,100%{opacity:0;transform:scale(.45)}10%,78%{opacity:1}16%{transform:scale(1.1)}28%,70%{transform:scale(1)}}
+      @keyframes boltJolt{0%,100%{transform:translate(-50%,-50%) scale(.7) rotate(-9deg)}14%,22%,30%{transform:translate(calc(-50% + .8vmin),calc(-50% - .4vmin)) scale(1.08) rotate(5deg)}18%,26%,34%,72%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}}
+      @keyframes zapFlash{0%,16%,100%{opacity:0;transform:scale(.35) rotate(var(--rot,0deg))}24%,68%{opacity:1;transform:scale(1) rotate(var(--rot,0deg))}}
+      @keyframes markPop{0%,10%,100%{opacity:0;transform:scale(.4)}20%,72%{opacity:1;transform:scale(1) rotate(-8deg)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Shock Electric Snap Jolt">
+    <div class="fx">
+      
+      <div class="bolt">&#9889;</div><i class="zap z1"></i><i class="zap z2"></i><i class="zap z3"></i>
+      <b class="mark m1">OMG</b><b class="mark m2">!!</b><b class="mark m3">ZAP</b><div class="tag">NO WAY</div>
+    </div>
+  </div>
+</body>
+</html>

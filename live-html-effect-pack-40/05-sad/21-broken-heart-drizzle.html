@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sad - Broken Heart Drizzle</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:sadLife var(--life) infinite}
+      .heart{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);font-size:23vmin;filter:drop-shadow(0 .8vmin 0 #24304f) drop-shadow(0 0 2vmin #8db7ff);animation:heartSink var(--life) infinite}
+      .rain{position:absolute;width:2vmin;height:13vmin;border-radius:999px;background:linear-gradient(#dce8ff00,#dce8ff);box-shadow:0 0 1vmin #8db7ff;animation:rainFall var(--life) infinite}.r1{left:19%;top:12%;--d:0s}.r2{left:34%;top:8%;--d:.18s}.r3{left:57%;top:10%;--d:.31s}.r4{right:22%;top:17%;--d:.45s}.r5{right:36%;top:5%;--d:.6s}
+      .puddle{position:absolute;left:50%;bottom:18%;width:39vmin;height:7vmin;transform:translateX(-50%);border-radius:50%;background:#8db7ff55;box-shadow:0 0 2vmin #8db7ff;animation:puddle var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);font-size:7vmin;font-weight:1000;color:#dce8ff;-webkit-text-stroke:.22vmin #24304f;text-shadow:0 .35vmin 0 #5b6f92}
+      @keyframes sadLife{0%,100%{opacity:0;transform:translateY(-5vmin) scale(.65)}16%,82%{opacity:1}32%,74%{transform:translateY(0) scale(1)}}
+      @keyframes heartSink{0%,100%{transform:translate(-50%,-58%) scale(.7)}24%,76%{transform:translate(-50%,-50%) scale(1)}58%{transform:translate(-50%,-43%) scale(.96)}}
+      @keyframes rainFall{0%,18%,100%{opacity:0;transform:translateY(-10vmin)}34%,80%{opacity:.9;transform:translateY(42vmin)}}
+      @keyframes puddle{0%,24%,100%{opacity:0;transform:translateX(-50%) scaleX(.2)}40%,80%{opacity:.8;transform:translateX(-50%) scaleX(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Sad Broken Heart Drizzle">
+    <div class="fx">
+      <div class="heart">&#x1F494;</div><i class="rain r1"></i><i class="rain r2"></i><i class="rain r3"></i><i class="rain r4"></i><i class="rain r5"></i><div class="puddle"></div><div class="tag">OOF</div>
+    </div>
+  </div>
+</body>
+</html>

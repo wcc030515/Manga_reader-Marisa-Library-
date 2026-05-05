@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shock - Jump Scare Face Pop</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.2s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:portalLife var(--life) infinite}
+      .face{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:22vmin;filter:drop-shadow(0 1vmin 0 #21083e) drop-shadow(0 0 2vmin #fff);animation:faceLeap var(--life) infinite}
+      .bang{position:absolute;color:#fff;font-size:11vmin;-webkit-text-stroke:.35vmin #40106f;text-shadow:0 0 2vmin #ff2d75;animation:bangOut var(--life) infinite}.b1{left:21%;top:18%;--x:-4vmin;--y:-4vmin}.b2{right:20%;top:19%;--x:4vmin;--y:-4vmin}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%) rotate(6deg);font-size:7vmin;font-weight:1000;color:#fff35a;-webkit-text-stroke:.24vmin #40106f;text-shadow:0 .45vmin 0 #ff2d75;animation:tagAfterFace var(--life) infinite}
+      @keyframes portalLife{0%,100%{opacity:0;transform:scale(.45)}10%,74%{opacity:1}18%{transform:scale(1.1)}35%,68%{transform:scale(1)}}
+      @keyframes faceLeap{0%,6%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}12%{opacity:1;transform:translate(-50%,-55%) scale(1.18)}22%,70%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+      @keyframes bangOut{0%,18%,100%{opacity:0;transform:translate(0,0) scale(.3)}28%,72%{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(-12deg)}}
+      @keyframes tagAfterFace{0%,20%,100%{opacity:0;transform:translateX(-50%) rotate(6deg) scale(.55)}30%,72%{opacity:1;transform:translateX(-50%) rotate(6deg) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Shock Jump Scare Face Pop">
+    <div class="fx">
+      
+      <div class="face">&#x1F62E;</div><div class="tag">AH?!</div>
+      <b class="bang b1">!</b><b class="bang b2">?</b>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healing - Halo Orb Heartbits</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:haloLife var(--life) infinite}
+      .halo{position:absolute;left:50%;top:34%;width:31vmin;height:10vmin;border:.9vmin solid #ffd66b;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 3vmin #ffd66b,0 0 1vmin #fff inset;animation:haloFloat var(--life) infinite}
+      .angel{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .8vmin 0 #45316f55) drop-shadow(0 0 3vmin #ffd66b);animation:angelBreathe var(--life) infinite}
+      .bit{position:absolute;font-size:4.3vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.14vmin #45316f;text-shadow:0 0 1.2vmin #ff8cc6;animation:bitOrbit var(--life) infinite}.b1{left:17%;top:36%;--x:-5vmin;--y:-3vmin}.b2{right:16%;top:42%;--x:6vmin;--y:-2vmin;animation-delay:.25s}.b3{left:42%;bottom:15%;--x:0;--y:5vmin;animation-delay:.45s}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:6.1vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.18vmin #45316f;text-shadow:0 0 1.2vmin #70e0a8}
+      @keyframes haloLife{0%,100%{opacity:0;transform:scale(.6)}14%,84%{opacity:1}28%,76%{transform:scale(1)}}
+      @keyframes haloFloat{0%,100%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}55%{transform:translate(-50%,-58%) scale(1.05)}}
+      @keyframes angelBreathe{0%,100%{transform:translate(-50%,-43%) scale(.7);opacity:0}24%,78%{transform:translate(-50%,-50%) scale(1);opacity:1}54%{transform:translate(-50%,-52%) scale(1.04)}}
+      @keyframes bitOrbit{0%,20%,100%{opacity:0;transform:translate(0,0) scale(.4)}36%,74%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Healing Halo Orb Heartbits">
+    <div class="fx">
+      <div class="halo"></div><div class="angel">&#x1F607;</div><span class="bit b1">LOVE</span><span class="bit b2">GLOW</span><span class="bit b3">CALM</span><div class="tag">STEADY</div>
+    </div>
+  </div>
+</body>
+</html>

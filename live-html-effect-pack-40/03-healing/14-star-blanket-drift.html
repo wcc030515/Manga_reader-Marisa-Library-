@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healing - Star Blanket Drift</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:blanketLife var(--life) infinite}
+      .blanket{position:absolute;left:50%;top:53%;width:54vmin;height:34vmin;transform:translate(-50%,-50%) rotate(-4deg);background:linear-gradient(135deg,#ff8cc6dd,#ffd66bdd);border:.8vmin solid #fff;border-radius:4vmin 4vmin 12vmin 12vmin;clip-path:polygon(0 16%,18% 0,38% 15%,58% 0,78% 16%,100% 2%,100% 100%,0 100%);box-shadow:0 0 3vmin #ffd66b;animation:blanketWave var(--life) infinite}
+      .star{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);font-size:19vmin;filter:drop-shadow(0 .7vmin 0 #45316f66) drop-shadow(0 0 3vmin #ffd66b);animation:starSleep var(--life) infinite}
+      .st{position:absolute;width:4vmin;height:4vmin;background:#fff;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);box-shadow:0 0 1.4vmin #ffd66b;animation:twinkle var(--life) infinite}.s1{left:18%;top:25%}.s2{right:18%;top:27%;animation-delay:.25s}.s3{left:25%;bottom:20%;animation-delay:.42s}.s4{right:24%;bottom:18%;animation-delay:.62s}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:7vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.18vmin #45316f;text-shadow:0 0 1vmin #ffd66b}
+      @keyframes blanketLife{0%,100%{opacity:0;transform:translateY(8vmin) scale(.7)}16%,84%{opacity:1}30%,74%{transform:translateY(0) scale(1)}}
+      @keyframes blanketWave{0%,100%{transform:translate(-50%,-50%) rotate(-4deg) scale(.75)}30%,74%{transform:translate(-50%,-50%) rotate(3deg) scale(1)}54%{transform:translate(-50%,-52%) rotate(-2deg) scale(1.03)}}
+      @keyframes starSleep{0%,100%{opacity:0;transform:translate(-50%,-43%) scale(.6)}24%,76%{opacity:1;transform:translate(-50%,-50%) scale(1)}54%{transform:translate(-50%,-54%) scale(1.05)}}
+      @keyframes twinkle{0%,20%,100%{opacity:0;transform:scale(.4) rotate(0)}34%,72%{opacity:1;transform:scale(1) rotate(90deg)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Healing Star Blanket Drift">
+    <div class="fx">
+      <div class="blanket"></div><div class="star">&#x1F31F;</div><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><i class="st s4"></i><div class="tag">SAFE</div>
+    </div>
+  </div>
+</body>
+</html>

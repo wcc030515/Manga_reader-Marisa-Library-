@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Question Mark Rain</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:Impact,Arial Black,"Microsoft YaHei",system-ui,sans-serif}
+.stage{position:relative;width:min(80vmin,600px);aspect-ratio:1;display:grid;place-items:center;animation:show .6s ease both}
+.main{position:relative;color:#fff8bc;font-size:clamp(96px,28vmin,230px);-webkit-text-stroke:.55vmin #223350;text-shadow:.75vmin .9vmin 0 #73d8ff;animation:main 1.25s ease-in-out infinite}
+.mini{position:absolute;color:#c7f1ff;font-size:var(--fs,clamp(28px,8vmin,70px));font-weight:900;-webkit-text-stroke:.25vmin #223350;opacity:.8;animation:fall 2.2s linear infinite}.a{left:18%;top:8%;--fs:clamp(22px,6vmin,52px);animation-delay:-.2s}.b{right:17%;top:11%;--fs:clamp(34px,10vmin,82px);animation-delay:-.85s}.c{left:28%;bottom:8%;--fs:clamp(26px,7vmin,60px);animation-delay:-1.45s}.d{left:12%;top:46%;--fs:clamp(18px,5vmin,44px);animation-delay:-1.05s}.e{right:26%;bottom:20%;--fs:clamp(30px,9vmin,76px);animation-delay:-.45s}
+@keyframes show{from{opacity:0;transform:scale(.4) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes main{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-1vmin) rotate(4deg)}}
+@keyframes fall{0%{opacity:0;transform:translateY(-4vmin) rotate(-20deg)}18%{opacity:.85}100%{opacity:0;transform:translateY(20vmin) rotate(18deg)}}
+</style>
+</head>
+<body><div class="stage"><div class="mini a">?</div><div class="mini b">?</div><div class="mini d">?</div><div class="main">?</div><div class="mini e">?</div><div class="mini c">?</div></div></body>
+</html>

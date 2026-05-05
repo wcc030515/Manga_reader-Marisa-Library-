@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victory - Trophy Cannon Crossfire</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:winLife var(--life) infinite}
+      .trophy{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:25vmin;filter:drop-shadow(0 .9vmin 0 #30206f) drop-shadow(0 0 4vmin #ffd000);animation:trophyLift var(--life) infinite}
+      .cannon{position:absolute;bottom:25%;width:18vmin;height:8vmin;background:#30206f;border:.6vmin solid #fff;border-radius:999px;box-shadow:0 0 1.5vmin #ff5b35}.left{left:12%;transform:rotate(-26deg)}.right{right:12%;transform:rotate(26deg)}
+      .conf{position:absolute;width:4vmin;height:9vmin;background:#ffd000;box-shadow:0 0 1vmin #fff;animation:confettiShot var(--life) infinite}.c1{left:20%;bottom:33%;--x:18vmin;--y:-26vmin;--r:140deg}.c2{left:29%;bottom:33%;--x:4vmin;--y:-32vmin;--r:80deg;background:#35e7ff}.c3{right:20%;bottom:33%;--x:-18vmin;--y:-26vmin;--r:-140deg;background:#ff5b35}.c4{right:29%;bottom:33%;--x:-4vmin;--y:-32vmin;--r:-80deg;background:#fff}
+      .tag{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font-size:6.4vmin;font-weight:1000;color:#ffd000;-webkit-text-stroke:.24vmin #30206f;text-shadow:0 .4vmin 0 #ff5b35}
+      @keyframes winLife{0%,100%{opacity:0;transform:translateY(9vmin) scale(.55)}12%,82%{opacity:1}22%,72%{transform:translateY(0) scale(1)}}
+      @keyframes trophyLift{0%,100%{transform:translate(-50%,-30%) scale(.65)}22%,74%{transform:translate(-50%,-50%) scale(1)}52%{transform:translate(-50%,-57%) scale(1.06)}}
+      @keyframes confettiShot{0%,20%,100%{opacity:0;transform:translate(0,0) rotate(0) scale(.4)}32%{opacity:1}78%{opacity:.9;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Victory Trophy Cannon Crossfire">
+    <div class="fx">
+      <div class="trophy">&#x1F3C6;</div><div class="cannon left"></div><div class="cannon right"></div><i class="conf c1"></i><i class="conf c2"></i><i class="conf c3"></i><i class="conf c4"></i><div class="tag">WINNER</div>
+    </div>
+  </div>
+</body>
+</html>

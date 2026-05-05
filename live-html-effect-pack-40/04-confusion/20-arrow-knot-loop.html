@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confusion - Arrow Knot Loop</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:knotLife var(--life) infinite}
+      .arrows{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .8vmin 0 #152342) drop-shadow(0 0 3vmin #8ee8ff);animation:arrowSpin var(--life) infinite}
+      .knot{position:absolute;left:50%;top:45%;width:56vmin;height:56vmin;transform:translate(-50%,-50%);fill:none;stroke:#d7ff5a;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 1vmin #7558ff);animation:knotDraw var(--life) infinite}
+      .q{position:absolute;font-size:7vmin;color:#fff;font-weight:1000;-webkit-text-stroke:.2vmin #152342;text-shadow:0 0 1.3vmin #7558ff;animation:qFloat var(--life) infinite}.q1{left:18%;top:25%}.q2{right:15%;bottom:24%;animation-delay:.25s}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font-size:6.6vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.22vmin #152342;text-shadow:0 .35vmin 0 #7558ff}
+      @keyframes knotLife{0%,100%{opacity:0;transform:scale(.55) rotate(-8deg)}12%,80%{opacity:1}24%,72%{transform:scale(1) rotate(4deg)}}
+      @keyframes arrowSpin{0%,100%{transform:translate(-50%,-50%) scale(.65) rotate(-80deg)}24%,72%{transform:translate(-50%,-50%) scale(1) rotate(20deg)}52%{transform:translate(-50%,-50%) scale(1.05) rotate(-20deg)}}
+      @keyframes knotDraw{0%,18%,100%{opacity:0;stroke-dasharray:0 400}34%,76%{opacity:1;stroke-dasharray:400 0}}
+      @keyframes qFloat{0%,20%,100%{opacity:0;transform:scale(.4) translateY(4vmin)}34%,72%{opacity:1;transform:scale(1) translateY(-2vmin)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Confusion Arrow Knot Loop">
+    <div class="fx">
+      <div class="arrows">&#x1F500;</div><svg class="knot" viewBox="0 0 100 100"><path d="M15 35 C35 5 65 5 85 35"/><path d="M85 65 C65 95 35 95 15 65"/><path d="M18 65 C35 82 62 18 82 35"/></svg><b class="q q1">?</b><b class="q q2">WHY</b><div class="tag">SWAP?</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rage - Magma Heart Drip</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.0s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:magmaLife var(--life) infinite}
+      .heart{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:25vmin;filter:drop-shadow(0 1vmin 0 #6d071a) drop-shadow(0 0 5vmin #ff3b30);animation:magmaBeat var(--life) infinite}
+      .fault{position:absolute;left:50%;top:39%;width:1.2vmin;height:28vmin;background:#fff8d9;box-shadow:0 0 1vmin #ff9f0a;clip-path:polygon(30% 0,80% 22%,45% 37%,90% 58%,40% 100%,16% 100%,60% 62%,20% 42%,54% 26%,12% 0);animation:faultFlash var(--life) infinite}.f1{transform:translate(-50%,-50%) rotate(18deg)}.f2{transform:translate(-50%,-50%) rotate(-35deg);height:20vmin;top:43%}
+      .drop{position:absolute;width:5vmin;height:11vmin;border-radius:50% 50% 60% 60%;background:linear-gradient(#fff36b,#ff3b30);box-shadow:0 0 2vmin #ff3b30;animation:drip var(--life) infinite}.d1{left:38%;top:55%;--y:19vmin}.d2{left:51%;top:57%;--y:16vmin;animation-delay:.18s}.d3{left:61%;top:53%;--y:21vmin;animation-delay:.32s}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font-size:5.7vmin;font-weight:1000;color:#fff0df;-webkit-text-stroke:.22vmin #6d071a;letter-spacing:0;text-shadow:0 .35vmin 0 #ff3b30}
+      @keyframes magmaLife{0%,100%{opacity:0;transform:scale(.5)}10%,76%{opacity:1}18%{transform:scale(1.1)}32%,70%{transform:scale(1)}}
+      @keyframes magmaBeat{0%,100%{transform:translate(-50%,-50%) scale(.7)}12%{transform:translate(-50%,-50%) scale(1.12)}30%,40%,50%{transform:translate(calc(-50% + .5vmin),-50%) scale(1.04)}35%,45%,70%{transform:translate(calc(-50% - .5vmin),-50%) scale(1)}}
+      @keyframes faultFlash{0%,18%,100%{opacity:0}24%,70%{opacity:1}}
+      @keyframes drip{0%,22%,100%{opacity:0;transform:translateY(0) scale(.5)}36%{opacity:1}80%{opacity:.85;transform:translateY(var(--y)) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Rage Magma Heart Drip">
+    <div class="fx">
+      <div class="heart">&#x2764;&#xFE0F;&#x200D;&#x1F525;</div><div class="fault f1"></div><div class="fault f2"></div><i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i><div class="tag">OVERLOAD</div>
+    </div>
+  </div>
+</body>
+</html>

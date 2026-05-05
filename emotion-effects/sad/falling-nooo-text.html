@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Falling Nooo Text</title>
+<style>
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background-color:transparent!important}
+body{display:grid;place-items:center;font-family:"Arial Black",Impact,sans-serif}
+.stage{position:relative;width:min(78vmin,560px);aspect-ratio:1;display:grid;place-items:center;animation:in .75s cubic-bezier(.2,1.25,.3,1) both}
+.word{display:flex;gap:.2vmin;transform:rotate(-4deg);filter:drop-shadow(.55vmin .8vmin 0 rgba(23,28,65,.42))}
+.letter{font-size:clamp(54px,16vmin,140px);line-height:.8;color:#b9cffc;-webkit-text-stroke:.45vmin #283155;text-shadow:0 0 1vmin rgba(255,255,255,.5);animation:fall 2.2s ease-in-out infinite}.letter:nth-child(2){animation-delay:.08s}.letter:nth-child(3){animation-delay:.16s}.letter:nth-child(4){animation-delay:.24s}.letter:nth-child(5){animation-delay:.32s}
+.bubble{position:absolute;right:16%;top:22%;font-size:clamp(32px,9vmin,76px);animation:sob 1.8s ease-in-out infinite;filter:drop-shadow(.35vmin .55vmin 0 rgba(22,26,65,.32))}
+.line{position:absolute;left:20%;top:25%;width:60%;height:.8vmin;border-radius:999px;background:rgba(44,55,98,.42);transform:rotate(-5deg);animation:line 2.2s ease-in-out infinite}.line.two{top:72%;width:48%;left:27%;animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(-14vmin) scale(.4)}to{opacity:1;transform:none}}
+@keyframes fall{0%,100%{transform:translateY(0) rotate(0);opacity:1}50%{transform:translateY(3.2vmin) rotate(4deg);opacity:.72}}
+@keyframes sob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(1.8vmin) scale(.94)}}
+@keyframes line{0%,100%{opacity:.25;transform:translateY(0) rotate(-5deg) scaleX(.82)}50%{opacity:.75;transform:translateY(1.2vmin) rotate(-5deg) scaleX(1)}}
+</style>
+</head>
+<body><div class="stage"><div class="line"></div><div class="line two"></div><div class="word"><span class="letter">N</span><span class="letter">O</span><span class="letter">O</span><span class="letter">O</span><span class="letter">!</span></div><div class="bubble">😭</div></div></body>
+</html>

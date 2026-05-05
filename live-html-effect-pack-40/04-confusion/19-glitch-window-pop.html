@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confusion - Glitch Window Pop</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:glitchLife var(--life) infinite steps(1,end)}
+      .window{position:absolute;left:50%;top:45%;width:48vmin;height:34vmin;transform:translate(-50%,-50%) rotate(-3deg);border:.8vmin solid #fff;border-radius:2vmin;background:#152342dd;box-shadow:0 0 3vmin #8ee8ff;animation:windowBug var(--life) infinite}
+      .window:before{content:"";position:absolute;left:0;top:0;width:100%;height:6vmin;background:linear-gradient(90deg,#ff5d8f,#d7ff5a,#8ee8ff)}
+      .window b{position:absolute;inset:4vmin 0 0;display:grid;place-items:center;font-size:19vmin;color:#fff;-webkit-text-stroke:.3vmin #7558ff;text-shadow:.7vmin 0 0 #ff5d8f,-.7vmin 0 0 #8ee8ff}
+      .window span{position:absolute;left:5%;height:1.2vmin;background:#fff;border-radius:999px}.window span:nth-child(2){top:10vmin;width:30%}.window span:nth-child(3){top:14vmin;width:42%}.window span:nth-child(4){top:18vmin;width:24%}
+      .gl{position:absolute;height:4vmin;background:#d7ff5a;box-shadow:0 0 1vmin #fff;animation:glitchBar var(--life) infinite}.g1{left:15%;top:31%;width:24vmin}.g2{right:16%;top:55%;width:19vmin;animation-delay:.18s}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font-size:6.4vmin;font-weight:1000;color:#d7ff5a;-webkit-text-stroke:.22vmin #152342}
+      @keyframes glitchLife{0%,100%{opacity:0;transform:scale(.6)}12%,80%{opacity:1}30%{transform:translate(.7vmin,-.3vmin) scale(1)}32%{transform:translate(-.7vmin,.3vmin) scale(1)}}
+      @keyframes windowBug{0%,100%{transform:translate(-50%,-50%) scale(.6) rotate(8deg)}20%,72%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}44%{transform:translate(calc(-50% + 1vmin),-50%) skewX(8deg)}}
+      @keyframes glitchBar{0%,22%,100%{opacity:0;transform:translateX(-8vmin)}34%,70%{opacity:.9;transform:translateX(8vmin)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Confusion Glitch Window Pop">
+    <div class="fx">
+      <div class="window"><b>?</b><span></span><span></span><span></span></div><i class="gl g1"></i><i class="gl g2"></i><div class="tag">MIXED</div>
+    </div>
+  </div>
+</body>
+</html>

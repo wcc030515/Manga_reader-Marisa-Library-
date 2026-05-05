@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smug Funny - Rocket Victory Lap</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:rocketLapLife var(--life) infinite}
+      .flame{position:absolute;left:34%;top:58%;width:12vmin;height:22vmin;background:linear-gradient(#ffe45e,#ff5ca8,#33ddff00);clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);filter:drop-shadow(0 0 1.4vmin #ffe45e);transform:rotate(34deg);animation:flameKick var(--life) infinite}
+      .rocket{position:absolute;left:50%;top:45%;font-size:12vmin;offset-path:path("M 0 -110 C 160 -90 160 90 0 110 C -160 90 -160 -90 0 -110");offset-rotate:auto;animation:rocketLap var(--life) infinite;filter:drop-shadow(0 .5vmin 0 #40226c) drop-shadow(0 0 2vmin #ffe45e)}
+      .face{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:21vmin;filter:drop-shadow(0 .9vmin 0 #40226c);animation:faceCool var(--life) infinite}
+      .trail{position:absolute;right:14%;top:22%;font-size:4.6vmin;color:#fff;font-weight:1000;-webkit-text-stroke:.18vmin #40226c;animation:trailTag var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);font-size:5.9vmin;font-weight:1000;color:#ffe45e;-webkit-text-stroke:.22vmin #40226c}
+      @keyframes rocketLapLife{0%,100%{opacity:0;transform:scale(.6)}12%,80%{opacity:1}22%,72%{transform:scale(1)}}
+      @keyframes rocketLap{0%,18%{opacity:0;offset-distance:0%;transform:scale(.5)}30%{opacity:1}78%{opacity:1;offset-distance:100%;transform:scale(1)}100%{opacity:0;offset-distance:100%;transform:scale(.6)}}
+      @keyframes flameKick{0%,18%,100%{opacity:0;transform:rotate(34deg) scaleY(.2)}30%,76%{opacity:.9;transform:rotate(34deg) scaleY(1)}}
+      @keyframes faceCool{0%,100%{transform:translate(-50%,-50%) scale(.7)}24%,76%{transform:translate(-50%,-50%) scale(1)}52%{transform:translate(-50%,-52%) scale(1.04)}}
+      @keyframes trailTag{0%,22%,100%{opacity:0;transform:scale(.4)}36%,72%{opacity:1;transform:scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Smug Funny Rocket Victory Lap">
+    <div class="fx">
+      <i class="flame"></i><div class="rocket">&#x1F680;</div><div class="face">&#x1F60E;</div><b class="trail">SMOOTH</b><div class="tag">LIFT OFF</div>
+    </div>
+  </div>
+</body>
+</html>

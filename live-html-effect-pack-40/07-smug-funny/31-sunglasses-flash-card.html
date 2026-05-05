@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smug Funny - Sunglasses Flash Card</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:funLife var(--life) infinite}
+      .face{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .9vmin 0 #40226c) drop-shadow(0 0 3vmin #ffe45e);animation:coolNod var(--life) infinite}
+      .shine{position:absolute;width:18vmin;height:3vmin;background:#fff;border-radius:999px;box-shadow:0 0 1vmin #fff;animation:shineSwipe var(--life) infinite}.s1{left:30%;top:34%;transform:rotate(-18deg)}.s2{right:26%;top:36%;transform:rotate(18deg);animation-delay:.15s}
+      .cool{position:absolute;right:16%;top:22%;font-size:5vmin;color:#fff;font-weight:1000;-webkit-text-stroke:.18vmin #40226c;animation:coolPop var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:5.6vmin;font-weight:1000;color:#ffe45e;-webkit-text-stroke:.22vmin #40226c;text-shadow:0 .35vmin 0 #ff5ca8}
+      @keyframes funLife{0%,100%{opacity:0;transform:translateY(8vmin) scale(.55) rotate(-8deg)}12%,78%{opacity:1}22%,70%{transform:translateY(0) scale(1) rotate(3deg)}}
+      @keyframes coolNod{0%,100%{transform:translate(-50%,-45%) scale(.65) rotate(-8deg)}25%,72%{transform:translate(-50%,-50%) scale(1) rotate(6deg)}52%{transform:translate(-50%,-53%) scale(1.05) rotate(-4deg)}}
+      @keyframes shineSwipe{0%,28%,100%{opacity:0;transform:translateX(-12vmin) rotate(-18deg) scaleX(.2)}42%,68%{opacity:1;transform:translateX(10vmin) rotate(-18deg) scaleX(1)}} 
+      @keyframes coolPop{0%,22%,100%{opacity:0;transform:scale(.4)}34%,72%{opacity:1;transform:scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Smug Funny Sunglasses Flash Card">
+    <div class="fx">
+      <div class="face">&#x1F60E;</div><i class="shine s1"></i><i class="shine s2"></i><b class="cool">COOL</b><div class="tag">NAILED IT</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confusion - Maze Question Tiles</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.8s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:mazeLife var(--life) infinite}
+      .maze{position:absolute;left:50%;top:46%;width:50vmin;height:50vmin;transform:translate(-50%,-50%) rotate(4deg);display:grid;grid-template-columns:repeat(3,1fr);gap:1vmin;animation:mazeSkew var(--life) infinite}
+      .maze i{background:#8ee8ff55;border:.55vmin solid #fff;border-radius:1.2vmin;box-shadow:0 0 1.5vmin #7558ff inset;animation:tileFlip var(--life) infinite}.maze i:nth-child(2n){background:#d7ff5a55}.maze i:nth-child(3n){animation-delay:.18s}.maze i:nth-child(4n){animation-delay:.33s}
+      .question{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:22vmin;filter:drop-shadow(0 .8vmin 0 #152342) drop-shadow(0 0 3vmin #d7ff5a);animation:qPop var(--life) infinite}
+      .tag{position:absolute;left:50%;bottom:13%;transform:translateX(-50%) rotate(-3deg);font-size:7vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.22vmin #152342;text-shadow:0 .4vmin 0 #7558ff}
+      @keyframes mazeLife{0%,100%{opacity:0;transform:scale(.55)}12%,80%{opacity:1}24%,72%{transform:scale(1)}}
+      @keyframes mazeSkew{0%,100%{transform:translate(-50%,-50%) rotate(16deg) scale(.7)}24%,72%{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}50%{transform:translate(-50%,-50%) rotate(7deg) skewX(-7deg)}}
+      @keyframes tileFlip{0%,18%,100%{opacity:0;transform:rotateY(90deg)}28%,74%{opacity:1;transform:rotateY(0)}}
+      @keyframes qPop{0%,18%,100%{opacity:0;transform:translate(-50%,-50%) scale(.3)}30%,76%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Confusion Maze Question Tiles">
+    <div class="fx">
+      <div class="maze"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="question">&#x2754;</div><div class="tag">LOST</div>
+    </div>
+  </div>
+</body>
+</html>

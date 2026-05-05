@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smug Funny - Laugh Mouth Spring</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 5.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:laughLife var(--life) infinite}
+      .mouth{position:absolute;left:50%;top:51%;width:42vmin;height:25vmin;transform:translate(-50%,-50%);border-radius:0 0 50% 50%;background:#40226c;border:1vmin solid #fff;box-shadow:0 0 3vmin #ff5ca8;animation:mouthBounce var(--life) infinite}
+      .face{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);font-size:23vmin;filter:drop-shadow(0 .9vmin 0 #40226c);animation:faceLaugh var(--life) infinite}
+      .ha{position:absolute;font-size:6vmin;font-weight:1000;color:#fff;-webkit-text-stroke:.2vmin #40226c;text-shadow:0 0 1vmin #33ddff;animation:haBounce var(--life) infinite}.h1{left:17%;top:24%}.h2{right:17%;top:24%;animation-delay:.18s}.h3{left:50%;bottom:20%;transform:translateX(-50%);animation-delay:.32s}
+      .tag{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);font-size:8vmin;font-weight:1000;color:#ffe45e;-webkit-text-stroke:.25vmin #40226c}
+      @keyframes laughLife{0%,100%{opacity:0;transform:scale(.55)}12%,78%{opacity:1}22%,70%{transform:scale(1)}}
+      @keyframes mouthBounce{0%,100%{transform:translate(-50%,-50%) scaleY(.2)}24%,72%{transform:translate(-50%,-50%) scaleY(1)}48%{transform:translate(-50%,-50%) scaleY(1.18)}}
+      @keyframes faceLaugh{0%,100%{transform:translate(-50%,-50%) scale(.7)}24%,70%{transform:translate(-50%,-50%) scale(1)}42%,54%{transform:translate(-50%,-53%) rotate(8deg) scale(1.04)}48%,60%{transform:translate(-50%,-49%) rotate(-8deg) scale(1.02)}}
+      @keyframes haBounce{0%,20%,100%{opacity:0;transform:translateY(5vmin) scale(.5)}34%,70%{opacity:1;transform:translateY(-5vmin) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Smug Funny Laugh Mouth Spring">
+    <div class="fx">
+      <div class="mouth"></div><div class="face">&#x1F602;</div><b class="ha h1">HA</b><b class="ha h2">HA</b><b class="ha h3">ROFL</b><div class="tag">LOL</div>
+    </div>
+  </div>
+</body>
+</html>

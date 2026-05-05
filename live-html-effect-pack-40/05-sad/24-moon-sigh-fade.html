@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sad - Moon Sigh Fade</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.4s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:moonLife var(--life) infinite}
+      .moon{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:24vmin;filter:drop-shadow(0 .8vmin 0 #24304f) drop-shadow(0 0 2vmin #dce8ff);animation:moonFade var(--life) infinite}
+      .breath{position:absolute;left:60%;top:44%;width:24vmin;height:9vmin;border:.55vmin solid #dce8ff;border-left:none;border-bottom:none;border-radius:50%;opacity:.8;animation:breathOut var(--life) infinite}
+      .star{position:absolute;width:5vmin;height:5vmin;background:#dce8ff;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);box-shadow:0 0 1vmin #8db7ff;animation:starFall var(--life) infinite}.s1{left:23%;top:22%;--y:20vmin}.s2{right:23%;top:18%;--y:26vmin;animation-delay:.25s}.s3{left:42%;top:16%;--y:30vmin;animation-delay:.42s}
+      .tag{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:7vmin;font-weight:1000;color:#dce8ff;-webkit-text-stroke:.22vmin #24304f}
+      @keyframes moonLife{0%,100%{opacity:0;transform:translateY(-5vmin) scale(.7)}16%,84%{opacity:1}32%,76%{transform:translateY(0) scale(1)}}
+      @keyframes moonFade{0%,100%{opacity:0;transform:translate(-50%,-58%) scale(.7)}24%{opacity:1;transform:translate(-50%,-50%) scale(1)}74%{opacity:.75;transform:translate(-50%,-43%) scale(.96)}}
+      @keyframes breathOut{0%,24%,100%{opacity:0;transform:scale(.4) translateX(0)}40%,78%{opacity:.7;transform:scale(1.2) translateX(8vmin)}}
+      @keyframes starFall{0%,20%,100%{opacity:0;transform:translateY(0) scale(.4)}36%{opacity:1}82%{opacity:.25;transform:translateY(var(--y)) scale(.8)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Sad Moon Sigh Fade">
+    <div class="fx">
+      <div class="moon">&#x1F319;</div><div class="breath"></div><i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><div class="tag">SIGH</div>
+    </div>
+  </div>
+</body>
+</html>

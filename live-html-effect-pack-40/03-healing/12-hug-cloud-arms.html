@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Healing - Hug Cloud Arms</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background-color: transparent !important;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      font-family: Impact, "Arial Black", system-ui, sans-serif;
+    }
+
+    .stage {
+      position: relative;
+      width: min(600px, 74vmin, 88vw, 72vh);
+      aspect-ratio: 1 / 1;
+      max-width: 96vw;
+      max-height: 96vh;
+      pointer-events: none;
+    }
+
+    .fx {
+      --life: 6.6s;
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      opacity: 0;
+      letter-spacing: 0;
+    }
+
+    .fx * {
+      box-sizing: border-box;
+    }
+
+    
+      .fx{animation:hugLife var(--life) infinite}
+      .cloud{position:absolute;left:50%;top:45%;width:49vmin;height:34vmin;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:45% 55% 48% 52%;background:radial-gradient(circle at 30% 35%,#fff 0 25%,transparent 26%),radial-gradient(circle at 60% 25%,#fff 0 32%,transparent 33%),radial-gradient(circle at 70% 55%,#fff 0 28%,transparent 29%),#ffffffcc;box-shadow:0 0 4vmin #70e0a8;animation:cloudBob var(--life) infinite}
+      .cloud span{font-size:16vmin;filter:drop-shadow(0 .4vmin 0 #45316f44)}
+      .arm{position:absolute;top:48%;width:22vmin;height:9vmin;border:.9vmin solid #ff8cc6;border-top:none;border-radius:0 0 999px 999px;animation:armsClose var(--life) infinite}.a1{left:21%;transform:rotate(22deg)}.a2{right:21%;transform:scaleX(-1) rotate(22deg)}
+      .p{position:absolute;color:#fff;font-size:4.4vmin;font-weight:1000;-webkit-text-stroke:.14vmin #45316f;animation:puff var(--life) infinite}.p1{left:18%;top:23%}.p2{right:17%;top:28%;animation-delay:.3s}
+      .tag{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);font-size:6.5vmin;font-weight:1000;color:#ff8cc6;-webkit-text-stroke:.18vmin #45316f;text-shadow:0 0 1.5vmin #fff}
+      @keyframes hugLife{0%,100%{opacity:0;transform:scale(.65)}14%,82%{opacity:1}24%,72%{transform:scale(1)}}
+      @keyframes cloudBob{0%,100%{transform:translate(-50%,-44%) scale(.7)}22%,72%{transform:translate(-50%,-50%) scale(1)}52%{transform:translate(-50%,-53%) scale(1.03)}}
+      @keyframes armsClose{0%,20%,100%{opacity:0;transform:translateX(var(--x,0)) rotate(45deg)}36%,74%{opacity:1;transform:translateX(0) rotate(22deg)}}
+      @keyframes puff{0%,18%,100%{opacity:0;transform:translateY(3vmin) scale(.5)}34%,72%{opacity:1;transform:translateY(-2vmin) scale(1)}}
+
+    @media (max-aspect-ratio: 3/4) {
+      .stage {
+        width: min(600px, 74vmin, 84vw, 64vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" aria-label="Healing Hug Cloud Arms">
+    <div class="fx">
+      <div class="cloud"><span>&#x1F917;</span></div><div class="arm a1"></div><div class="arm a2"></div><b class="p p1">LOVE</b><b class="p p2">SOFT</b><div class="tag">HUGS</div>
+    </div>
+  </div>
+</body>
+</html>
